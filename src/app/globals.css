@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #011a38;
+  --color-corporate: #0583c6;
+  --color-electric: #0583c6;
+  --color-cyan: #62b1d9;
+  --color-mist: #f3f6fa;
+  --color-slate: #232d3e;
+  /* Azul profundo: el que cumple contraste AA con texto sobre blanco. */
+  --color-deep: #0666a3;
+  /* Solo para detalles pequeños: iconos sobre foto, filetes, marcas. */
+  --color-cream: #f9eab6;
+  --color-white: #fefefe;
+  --color-line: #d5dee9;
+  --color-danger: #b3261e;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --breakpoint-nav: 72rem;
+  --breakpoint-wide: 90rem;
+  --ease-guard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.45rem; }
+  body { @apply bg-white text-slate font-sans antialiased; }
+  h1, h2 { font-stretch: 122%; font-weight: 780; letter-spacing: -0.015em; line-height: 1.04; text-wrap: balance; }
+  h3 { font-stretch: 108%; font-weight: 700; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-corporate); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-cyan); }
+  button, summary { cursor: pointer; }
+}
+
+@utility shell { @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8 min-[110rem]:max-w-[96rem]; }
+@utility h-section { font-size: clamp(1.55rem, .75rem + 3.5vw, 3.75rem); }
+
+/* Barrido del anillo: recorre 360 grados al cargar la portada. */
+@property --sweep { syntax: "<angle>"; inherits: true; initial-value: 360deg; }
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
+@keyframes last-mark { from { opacity: 0; } }
+@keyframes turn { to { --turn: 360deg; } }
+@keyframes spin-slow { to { rotate: 360deg; } }
+@keyframes beam { from { stroke-dashoffset: 1.15; } to { stroke-dashoffset: 0; } }
+@keyframes drift { 50% { translate: 9% -7%; scale: 1.18; } }
+@keyframes step-in { from { opacity: 0; translate: 28px 0; } }
+@keyframes halo { to { scale: 1.7; opacity: 0; } }
+
+.ring-sweep { mask-image: conic-gradient(#000 var(--sweep), transparent var(--sweep)); animation: sweep 2.4s var(--ease-guard) 0.3s backwards; }
+.ring-last { animation: last-mark 0.5s ease-out 2.6s backwards; }
+.dial { mask-image: conic-gradient(#000 var(--sweep), transparent var(--sweep)); }
+
+/* Retícula técnica que se desvanece hacia los bordes. */
+.grid-lines {
+  background-image: linear-gradient(rgb(98 177 217 / .11) 1px, transparent 1px), linear-gradient(90deg, rgb(98 177 217 / .11) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000, transparent);
+}
+
+/* Tarjeta con luz de puntero: relleno tenue (::before) y borde luminoso (::after). */
+.glow { --x: 50%; --y: 50%; --px: 0; --py: 0; position: relative; isolation: isolate; }
+.glow::before, .glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .45s; }
+.glow::before { z-index: 1; background: radial-gradient(26rem circle at var(--x) var(--y), rgb(98 177 217 / .16), transparent 70%); }
+.glow::after {
+  z-index: 3; padding: 1.5px;
+  background: radial-gradient(24rem circle at var(--x) var(--y), #62b1d9, #0583c6 45%, transparent 75%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) {
+  :hover > li > .glow::after, :hover > .glow::after { opacity: .75; }
+  .glow:hover::before, .glow:hover::after { opacity: 1; }
+}
+.glow:focus-within::after { opacity: 1; }
+
+/* Destello que cruza el botón principal al pasar el puntero. */
+.sheen { position: relative; overflow: hidden; }
+.sheen::after { content: ""; position: absolute; inset: -10% 60% -10% -40%; background: linear-gradient(105deg, transparent, rgb(255 255 255 / .75), transparent); translate: -120% 0; }
+@media (hover: hover) { .sheen:hover::after { translate: 420% 0; transition: translate .8s var(--ease-guard); } }
+
+/* Haz que recorre el borde del formulario. */
+.border-beam::after {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--turn), transparent 72%, #0583c6 86%, #62b1d9 97%, transparent);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: turn 7s linear infinite;
+}
+
+.aurora { filter: blur(70px); animation: drift 16s ease-in-out infinite; }
+.beam { stroke-dasharray: .15 1; animation: beam 2.8s linear infinite; }
+.radar { background: conic-gradient(from 0deg, transparent 70%, rgb(98 177 217 / .42)); animation: spin-slow 6s linear infinite; }
+.step-in { animation: step-in .5s var(--ease-guard); }
+.halo { animation: halo 2.4s ease-out infinite; }
+
+
+/* En la capa de componentes, para que las utilidades de Tailwind puedan ajustarlas. */
+@layer components {
+  /* Información secundaria: abierta en táctil; con ratón y pantalla amplia, aparece al pasar o enfocar. */
+  .more { display: grid; grid-template-rows: 1fr; }
+  .more > * { overflow: hidden; min-height: 0; }
+  @media (hover: hover) and (min-width: 64rem) {
+    .more { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--ease-guard), opacity .35s; }
+    .group:hover .more, .group:focus-within .more { grid-template-rows: 1fr; opacity: 1; }
+  }
+
+  /* En la cuadrícula de portátil los paneles no se abren: el texto queda a la vista. */
+  @media (width >= 64rem) and (width < 90rem) { .panels .more { grid-template-rows: 1fr; opacity: 1; } }
+
+  /* Paneles que se abren: la fila reparte el ancho y el panel activo gana espacio. */
+  @media (min-width: 90rem) {
+    .panels > li { flex: 1 1 0; min-width: 0; transition: flex-grow .65s var(--ease-guard); }
+    @media (hover: hover) {
+      .panels > li:hover, .panels > li:focus-within, .panels:not(:hover, :focus-within) > .is-open { flex-grow: 2.4; }
+      .panels .more { grid-template-rows: 0fr; opacity: 0; }
+      .panels > li:hover .more, .panels > li:focus-within .more, .panels:not(:hover, :focus-within) > .is-open .more { grid-template-rows: 1fr; opacity: 1; transition-delay: .12s; }
+    }
+  }
+}
+
+select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230583C6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.500 5 5 5-5'/%3E%3C/svg%3E") no-repeat right .85rem center; padding-right: 2.6rem !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .beam, .radar, .border-beam::after { display: none; }
+}

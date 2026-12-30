@@ -1,0 +1,89 @@
+{
+  "skills": {
+    "best-practices": {
+      "commit": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+      "computedHash": "3cda8c73f230e34b95423ab0bbc2392f44efd6625fdceb87f24138ed75c7dd6e",
+      "skillPath": "skills/best-practices/SKILL.md",
+      "source": "mobbin/skills",
+      "sourceType": "github"
+    },
+    "gsap-core": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5",
+      "skillPath": "skills/gsap-core/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-performance": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f",
+      "skillPath": "skills/gsap-performance/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-react": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389",
+      "skillPath": "skills/gsap-react/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-scrolltrigger": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
+      "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-timeline": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
+      "skillPath": "skills/gsap-timeline/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "magic-ui": {
+      "commit": "2d92361b27c10137b4f130ca9e7fb0bbf2f0777e",
+      "computedHash": "8be692c53336b070fc1199b23e4c0331941ed72c0d09ef8c12a4aceb1c1b6bc6",
+      "skillPath": "skills/magic-ui/SKILL.md",
+      "source": "magicuidesign/magicui",
+      "sourceType": "github"
+    },
+    "search": {
+      "commit": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+      "computedHash": "95c04f0c05f75cb6d06045254df0ff11a69c7d766799a27ba89a2d6b8fb5de10",
+      "skillPath": "skills/search/SKILL.md",
+      "source": "mobbin/skills",
+      "sourceType": "github"
+    },
+    "spline": {
+      "commit": "4c521027684843e28457a07e5181af8252017d9b",
+      "computedHash": "b2ca11dea76ff81b0726dabe05750faf9e777582bef7d9e0fb46bd53605fb107",
+      "skillPath": "skills/spline/SKILL.md",
+      "source": "splinetool/spline-skills",
+      "sourceType": "github"
+    },
+    "threejs-fundamentals": {
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "computedHash": "b84e9a843942805948af3d5895236764a5fe3905623fc58dcb739b9584f627dd",
+      "skillPath": "skills/threejs-fundamentals/SKILL.md",
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
+    },
+    "threejs-performance": {
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "computedHash": "801d83f1a11d831bdb5fe5085a0a53f4fb6682b0f3e3f811bf0f774ce4a9ca1c",
+      "skillPath": "skills/threejs-performance/SKILL.md",
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
+    },
+    "threejs-react-three-fiber": {
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "computedHash": "7fe2c5bc64d41c59f6df220bf25e8f3e9009a7c64f57fb3ea0bd934a83b73f65",
+      "skillPath": "skills/threejs-react-three-fiber/SKILL.md",
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
